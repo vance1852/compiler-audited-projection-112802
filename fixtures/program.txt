@@ -1,0 +1,8 @@
+field supplier   private
+field category   public
+field crates     restricted
+field local_code private
+recipient review-group allows count, code
+release total by category where shipped
+release recent by category where shipped and day >= 15
+release badge := choose(supplier == "S2", "priority", "standard")

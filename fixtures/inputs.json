@@ -1,0 +1,105 @@
+{
+  "ledger": [
+    {
+      "supplier": "S1",
+      "category": "veg",
+      "day": 14,
+      "shipped": true,
+      "crates": 7,
+      "local_code": "A"
+    },
+    {
+      "supplier": "S2",
+      "category": "veg",
+      "day": 15,
+      "shipped": true,
+      "crates": 8,
+      "local_code": "B"
+    },
+    {
+      "supplier": "S3",
+      "category": "veg",
+      "day": 16,
+      "shipped": true,
+      "crates": 9,
+      "local_code": "C"
+    },
+    {
+      "supplier": "S4",
+      "category": "grain",
+      "day": 16,
+      "shipped": true,
+      "crates": 10,
+      "local_code": "D"
+    }
+  ],
+  "authorization": [
+    {
+      "id": "A1",
+      "recipient": "review-group",
+      "min_providers": 2,
+      "scope": [
+        "veg"
+      ],
+      "expiry": 30
+    },
+    {
+      "id": "A2",
+      "recipient": "buying",
+      "min_providers": 1,
+      "scope": [
+        "veg",
+        "grain"
+      ],
+      "expiry": 50
+    }
+  ],
+  "issued": [
+    {
+      "id": "I1",
+      "recipient": "review-group",
+      "release": "total",
+      "group": "veg",
+      "providers": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "at": 16
+    }
+  ],
+  "requests": [
+    {
+      "id": "R1",
+      "recipient": "review-group",
+      "release": "recent",
+      "at": 20
+    },
+    {
+      "id": "R2",
+      "recipient": "review-group",
+      "release": "badge",
+      "at": 31
+    },
+    {
+      "id": "R3",
+      "recipient": "buying",
+      "release": "recent",
+      "at": 31
+    }
+  ],
+  "delivery_events": [
+    {
+      "id": "I2",
+      "status": "preview",
+      "recipient": "review-group",
+      "release": "recent",
+      "group": "veg"
+    },
+    {
+      "kind": "revoke",
+      "authorization": "A1",
+      "at": 28
+    }
+  ]
+}
